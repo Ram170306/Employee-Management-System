@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Update Task Status - Employee Portal</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Optional: add some basic styling if needed */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+    nav {
+      background-color: #064380;
+      padding: 10px;
+    }
+    nav a {
+      color: white;
+      margin-right: 20px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    nav a:hover {
+      color: #3498db;
+    }
+    .form-container {
+      max-width: 600px;
+      background: white;
+      margin: 40px auto;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-bottom: 25px;
+      color: #34495e;
+      text-align: center;
+    }
+    label {
+      font-weight: 600;
+      color: #34495e;
+    }
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 12px 15px;
+      margin-top: 8px;
+      margin-bottom: 20px;
+      border: 1.5px solid #bdc3c7;
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      resize: vertical;
+    }
+    button {
+      width: 100%;
+      padding: 14px 0;
+      font-size: 17px;
+      background-color: #3498db;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #2980b9;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="leave_form.html">Apply Leave</a>
+  <a href="tasks.html">My Tasks</a>
+  <a href="login.html">Logout</a>
+</nav>
+
+<div class="form-container">
+  <h2>Update Task Status</h2>
+  
+  <form action="/update_task" method="POST" id="taskForm">
+    <label for="task_name">Task Name:</label>
+    <input type="text" id="task_name" name="task_name" readonly value="Prepare Monthly Report">
+    
+    <label for="status">Status:</label>
+    <select id="status" name="status" required>
+      <option value="" disabled selected>Select status</option>
+      <option value="pending">Pending</option>
+      <option value="in_progress">In Progress</option>
+      <option value="completed">Completed</option>
+    </select>
+    
+    <label for="comments">Comments:</label>
+    <textarea id="comments" name="comments" rows="4" placeholder="Add any comments here..."></textarea>
+    
+    <button type="submit">Update Status</button>
+  </form>
+</div>
+
+<script>
+  window.onload = function () {
+    const isLoggedIn = localStorage.getItem("isLoggedIn");
+    if (isLoggedIn !== "true") {
+      alert("You must login first.");
+      window.location.href = "login.html";
+    }
+  };
+</script>
+
+</body>
+</html>

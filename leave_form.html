@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Apply Leave</title>
+  <style>
+    body {
+      font-family: 'Sefgoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #064380;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav {
+      background-color: #064380;
+      padding: 15px 30px;
+      display: flex;
+      align-items: center;
+    }
+
+    nav a {
+      color: #ecf0f1;
+      margin-right: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #3498db;
+    }
+
+    .container {
+      max-width: 600px;
+      background: white;
+      margin: 40px auto;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-bottom: 25px;
+      color: #34495e;
+      text-align: center;
+    }
+
+    form label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #34495e;
+    }
+
+    form input[type="date"],
+    form textarea {
+      width: 100%;
+      padding: 12px 15px;
+      margin-bottom: 20px;
+      border: 1.5px solid #bdc3c7;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: border-color 0.3s ease;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    form textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    form input[type="checkbox"] {
+      margin-right: 8px;
+      transform: scale(1.2);
+    }
+
+    button {
+      width: 100%;
+      padding: 14px 0;
+      font-size: 17px;
+      background-color: #3498db;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+    }
+
+    .error-message {
+      color: #e74c3c;
+      margin-bottom: 15px;
+      font-weight: 600;
+      font-size: 14px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="leave_form.html">Apply Leave</a>
+    <a href="task_form.html">Assign Task</a>
+    <a href="login.html">Logout</a>
+  </nav>
+
+  <div class="container">
+    <h2>Apply for Leave</h2>
+
+    <form id="leaveForm">
+      <label for="fromDate">From Date:</label>
+      <input type="date" id="fromDate" required>
+
+      <label for="toDate">To Date:</label>
+      <input type="date" id="toDate" required>
+
+      <label>
+        <input type="checkbox" id="oneDayCheckbox" onchange="handleOneDayToggle()"/>
+        One Day Leave
+      </label>
+
+      <label for="reason">Reason for Leave:</label>
+      <textarea id="reason" required></textarea>
+
+      <div id="error" class="error-message"></div>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+ <script>
+  window.onload = function () {
+    const isLoggedIn = localStorage.getItem("isLoggedIn");
+    if (isLoggedIn !== "true") {
+      alert("You must login first.");
+      window.location.href = "login.html";
+    }
+  };
+</script>
+
+  <script>
+    function handleOneDayToggle() {
+      const oneDay = document.getElementById("oneDayCheckbox").checked;
+      const fromDate = document.getElementById("fromDate");
+      const toDate = document.getElementById("toDate");
+
+      if (oneDay) {
+        toDate.value = fromDate.value;
+        toDate.disabled = true;
+      } else {
+        toDate.disabled = false;
+      }
+    }
+
+    document.getElementById("fromDate").addEventListener("change", () => {
+      const oneDay = document.getElementById("oneDayCheckbox").checked;
+      if (oneDay) {
+        document.getElementById("toDate").value = document.getElementById("fromDate").value;
+      }
+    });
+
+    document.getElementById("leaveForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const fromDate = document.getElementById("fromDate").value;
+      const toDate = document.getElementById("toDate").value;
+      const reason = document.getElementById("reason").value;
+      const error = document.getElementById("error");
+
+      if (fromDate === "" || toDate === "") {
+        error.textContent = "Please select both dates.";
+        return;
+      }
+
+      if (fromDate > toDate) {
+        error.textContent = "From Date cannot be after To Date.";
+        return;
+      }
+
+      if (!reason.trim()) {
+        error.textContent = "Please provide a reason.";
+        return;
+      }
+
+      error.textContent = "";
+      alert(`Leave Applied\nFrom: ${fromDate}\nTo: ${toDate}\nReason: ${reason}`);
+    });
+  </script>
+</body>
+</html>
